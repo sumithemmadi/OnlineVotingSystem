@@ -8,9 +8,10 @@ if (isset($_SESSION['login_user'])) {
 		$username = $_POST['username'];
 		$password = $_POST['password'];
 
-		$sql = "SELECT `password` FROM candidates WHERE username = '$username'";
-
-		$result = mysqli_query($conn, $sql);
+		$stmt = mysqli_prepare($conn, "SELECT `password` FROM candidates WHERE username = ?");
+		mysqli_stmt_bind_param($stmt, "s", $username);
+		mysqli_stmt_execute($stmt);
+		$result = mysqli_stmt_get_result($stmt);
 		$row = mysqli_fetch_array($result, MYSQLI_ASSOC);
 		$count = mysqli_num_rows($result);
 
